@@ -1,5 +1,4 @@
-"Core_bench"
-============
+# Core_bench
 
 
 `Core_bench` is a library for running benchmarks written
