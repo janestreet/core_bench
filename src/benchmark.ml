@@ -190,7 +190,9 @@ let measure =
       Perf_counters.close pmc;
       (* END OF MAIN TEST LOOP *)
       let total_samples = !index in
-      let largest_run = !runs in
+      let largest_run =
+        if total_samples = 0 then 0 else M.max results ~len:total_samples ~field:M.runs
+      in
       let measurement =
         Measurement.create
           ~name:(Test.Basic_test.name test)
